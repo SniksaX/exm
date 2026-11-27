@@ -1,6 +1,17 @@
+// frontend/src/components/TaskForm.jsx
 import React, { useState } from "react";
 import api from "../api";
 
+/**
+ * Formulaire d'ajout d'une tâche.
+ * Valide le titre côté client, envoie POST /tasks avec le token JWT
+ * (header x-auth-token) puis notifie le parent via addTask.
+ *
+ * @component
+ * @param {Object} props
+ * @param {(task: Object) => void} props.addTask - Callback appelé avec la tâche créée par l'API.
+ * @returns {JSX.Element} Formulaire avec champ titre, message d'erreur et bouton d'envoi.
+ */
 const TaskForm = ({ addTask }) => {
   const [title, setTitle] = useState("");
   const [error, setError] = useState("");
@@ -8,8 +19,14 @@ const TaskForm = ({ addTask }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+
+    if (!title.trim()) {
+      setError("Le titre est obligatoire.");
+      return;
+    }
+
     const token = localStorage.getItem("token");
-    
+
     if (!token) {
       setError("Vous n'êtes pas connecté.");
       return;

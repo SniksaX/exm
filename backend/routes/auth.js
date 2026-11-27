@@ -1,3 +1,4 @@
+// backend/routes/auth.js
 /**
  * Route d'inscription d'un nouvel utilisateur.
  * @name POST /api/auth/register
@@ -47,7 +48,7 @@ router.post(
         res.json({ token });
       });
     } catch (err) {
-      console.error(err.message);
+      logger.error(err.message);
       res.status(500).send('Server Error');
     }
   }
@@ -84,7 +85,7 @@ router.post(
         res.json({ token });
       });
     } catch (err) {
-      console.error(err.message);
+      logger.error(err.message);
       res.status(500).send('Server Error');
     }
   }
