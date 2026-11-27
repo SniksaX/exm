@@ -1,0 +1,44 @@
+# docker-compose.staging.yml
+name: exam-staging
+
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - app-network
+
+  backend:
+    image: ghcr.io/sniksax/exm/task-app-backend:staging
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5001:5000"
+    environment:
+      - PORT=5000
+      - NODE_ENV=production
+      - MONGO_URI=mongodb://mongo:27017/taskmanager_staging
+      - JWT_SECRET=${JWT_SECRET}
+      - FRONTEND_URL=https://exam-staging.astrallabe.com
+    depends_on:
+      - mongo
+    networks:
+      - app-network
+
+  frontend:
+    image: ghcr.io/sniksax/exm/task-app-frontend:staging
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8081:80"
+    depends_on:
+      - backend
+    networks:
+      - app-network
+
+volumes:
+  mongo-data:
+
+networks:
+  app-network:
+    driver: bridge
