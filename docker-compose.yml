@@ -8,7 +8,8 @@ services:
       - app-network
 
   backend:
-    build: ./backend
+    image: ghcr.io/sniksax/exm/task-app-backend:latest
+    # build: ./backend  <-- Tu peux garder ça en commentaire pour le local
     container_name: backend_api
     ports:
       - "5000:5000"
@@ -23,10 +24,7 @@ services:
       - app-network
 
   frontend:
-    build:
-      context: ./frontend
-      args:
-        VITE_API_URL: http://localhost:5000/api
+    image: ghcr.io/sniksax/exm/task-app-frontend:latest
     container_name: frontend_web
     ports:
       - "80:80"
