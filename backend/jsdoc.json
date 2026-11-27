@@ -1,0 +1,10 @@
+{
+  "source": {
+    "include": ["./routes", "./models", "./middleware"],
+    "includePattern": ".+\\.js(doc|x)?$",
+    "excludePattern": "(^|\\/|\\\\)_"
+  },
+  "opts": {
+    "destination": "./docs"
+  }
+}

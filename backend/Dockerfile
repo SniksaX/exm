@@ -1,0 +1,18 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+ENV NPM_CONFIG_UPDATE_NOTIFIER=false
+
+COPY package*.json ./
+
+RUN npm ci --omit=dev
+
+COPY . .
+
+RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+USER appuser
+
+EXPOSE 5000
+
+CMD ["node", "server.js"]
