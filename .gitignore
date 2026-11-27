@@ -10,3 +10,4 @@ backend/docs/
 .idea/
 *.log
 npm-debug.log*
+*.db
